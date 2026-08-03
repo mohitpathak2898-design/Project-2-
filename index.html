@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Café Aroma</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: #ffffff; 
+    color: #000; 
+    overflow-x: hidden;
+}
+
+.hero {
+    width: 100%;
+    min-height: 100vh;
+    /* Opacity aur kam kar di hai taaki background image aache se dikhe */
+    background:
+    linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.5)),
+    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=80");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+/* --- NAVIGATION --- */
+nav {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #000; 
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.logo span {
+    color: #e67e22; 
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+nav ul li a {
+    color: #000; 
+    text-decoration: none;
+    transition: .3s;
+    font-weight: 600; 
+}
+
+nav ul li a:hover {
+    color: #e67e22;
+}
+
+/* Hamburger Menu Icon */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 100;
+}
+
+.hamburger span {
+    width: 30px;
+    height: 3px;
+    background-color: #000; 
+    border-radius: 5px;
+    transition: 0.3s ease-in-out;
+}
+
+/* --- HERO CONTENT --- */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+}
+
+.left {
+    max-width: 700px;
+}
+
+.left h4 {
+    color: #e67e22;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.left h1 {
+    color: #000; 
+    font-size: 65px;
+    line-height: 80px;
+    font-weight: 700;
+}
+
+.left p {
+    color: #000; 
+    margin: 25px 0;
+    line-height: 30px;
+    font-size: 18px;
+    font-weight: 500; 
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.menu-btn {
+    background: #e67e22;
+    color: #fff;
+    text-decoration: none;
+    padding: 15px 35px;
+    border-radius: 35px;
+    font-weight: 600;
+    transition: 0.3s;
+    border: 2px solid #e67e22;
+}
+
+.menu-btn:hover {
+    background: #d67118;
+    border-color: #d67118;
+}
+
+.contact-btn {
+    border: 2px solid #e67e22; 
+    color: #e67e22; 
+    text-decoration: none;
+    padding: 15px 35px;
+    border-radius: 35px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.contact-btn:hover {
+    background: #e67e22; 
+    color: #fff;
+}
+
+/* --- FOOTER (Dark Theme) --- */
+footer {
+    background: #111111; 
+    color: #ffffff; 
+    padding: 60px 0 20px;
+    border-top: none; 
+}
+
+.footer-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 50px;
+    margin-bottom: 40px;
+}
+
+.footer-about h3, .footer-links h3 {
+    color: #ffffff; 
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.footer-about span {
+    color: #e67e22; 
+}
+
+.footer-about p {
+    line-height: 28px;
+    max-width: 500px;
+    color: #dddddd; 
+    font-weight: 400;
+}
+
+.footer-links ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links ul li a {
+    color: #dddddd; 
+    text-decoration: none;
+    transition: 0.3s;
+    font-weight: 400;
+}
+
+.footer-links ul li a:hover {
+    color: #e67e22;
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #333333; 
+    color: #aaaaaa; 
+    font-size: 14px;
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    font-weight: 400;
+}
+
+.footer-bottom p {
+    margin: 5px 0;
+}
+
+.footer-bottom b {
+    color: #ffffff; 
+}
+
+/* --- RESPONSIVE DESIGN --- */
+@media(max-width: 900px) {
+    .container {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .left h1 {
+        font-size: 45px;
+        line-height: 55px;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    /* Footer Responsive */
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .footer-about p {
+        margin: auto;
+    }
+}
+
+@media(max-width: 768px) {
+    /* Mobile Navigation */
+    .hamburger {
+        display: flex;
+    }
+
+    nav ul {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 250px;
+        height: 100vh;
+        background: #ffffff; 
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: 0.4s ease-in-out;
+        z-index: 99;
+        border-left: 1px solid #eee;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.05);
+    }
+
+    nav ul.active {
+        right: 0;
+    }
+
+    /* Hamburger Animation to Cross */
+    .hamburger.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+    <nav>
+        <div class="logo">
+            Café <span>Aroma</span>
+        </div>
+
+        <ul id="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Menu</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+
+        <!-- Hamburger Icon for Mobile -->
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="left">
+            <h4>WELCOME TO CAFÉ AROMA</h4>
+            <h1>
+                Taste the Best Food<br>& Enjoy Every Moment
+            </h1>
+            <p>
+                Enjoy delicious burgers, crispy pizzas, creamy pasta,
+                fresh coffee, desserts and refreshing drinks prepared
+                with premium ingredients in a warm and cozy atmosphere.
+            </p>
+            <div class="buttons">
+                <a href="#" class="menu-btn">View Menu</a>
+                <a href="#" class="contact-btn">Book Table</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- --- FOOTER SECTION --- -->
+<footer>
+    <div class="footer-container">
+        <div class="footer-about">
+            <h3>Café <span>Aroma</span></h3>
+            <p>Welcome to Café Aroma, where passion meets flavor. We brew the finest coffee and serve delicious, heart-warming meals in a cozy environment. Join us for an unforgettable culinary experience.</p>
+        </div>
+        
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Our Menu</a></li>
+                <li><a href="#">Gallery</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>Copyright © 2026 Café Aroma. All rights reserved.</p>
+        <p><b>Designed by Mohit Pathak</b></p>
+    </div>
+</footer>
+
+<!-- JavaScript for Mobile Menu Toggle -->
+<script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+
+    hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        hamburger.classList.toggle('active');
+    });
+</script>
+
+</body>
+</html>
