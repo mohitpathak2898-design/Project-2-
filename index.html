@@ -6,7 +6,6 @@
 <title>Café Aroma</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 <style>
@@ -28,7 +27,7 @@ body {
     width: 100%;
     min-height: 100vh;
     background:
-    linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
     url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=80");
     background-size: cover;
     background-position: center;
@@ -244,6 +243,100 @@ nav ul li a:hover {
 }
 
 
+.specialties-section {
+    background-color: #f9f9f9;
+    padding: 100px 0;
+    width: 100%;
+}
+
+.specialties-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-header h4 {
+    color: #e67e22;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.section-header h2 {
+    font-size: 45px;
+    color: #111111;
+    font-weight: 700;
+}
+
+.section-header h2 span {
+    color: #e67e22;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.menu-card {
+    background: #ffffff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.menu-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.menu-card:hover img {
+    transform: scale(1.05);
+}
+
+.card-content {
+    padding: 25px;
+    text-align: center;
+}
+
+.card-content h3 {
+    font-size: 22px;
+    color: #111111;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.card-content p {
+    color: #666666;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.card-content .price {
+    display: inline-block;
+    font-size: 20px;
+    font-weight: 700;
+    color: #e67e22;
+    background: rgba(230, 126, 34, 0.1);
+    padding: 5px 15px;
+    border-radius: 20px;
+}
+
+
 footer {
     background: #111111; 
     color: #ffffff; 
@@ -277,7 +370,6 @@ footer {
     font-weight: 400;
     margin-bottom: 15px;
 }
-
 
 .social-links {
     display: flex;
@@ -355,6 +447,7 @@ footer {
 }
 
 
+
 @media(max-width: 991px) {
     .footer-container {
         grid-template-columns: 1fr 1fr;
@@ -366,7 +459,7 @@ footer {
         gap: 40px;
     }
     
-    .discover-content h2 {
+    .discover-content h2, .section-header h2 {
         font-size: 38px;
     }
 }
@@ -425,7 +518,7 @@ footer {
         line-height: 55px;
     }
     
-    .discover-section {
+    .discover-section, .specialties-section {
         padding: 60px 0;
     }
 }
@@ -458,7 +551,7 @@ footer {
         text-align: center;
     }
     
-    .discover-content h2 {
+    .discover-content h2, .section-header h2 {
         font-size: 32px;
     }
 
@@ -479,6 +572,7 @@ footer {
 </style>
 </head>
 <body>
+
 
 <section class="hero">
     <nav>
@@ -536,6 +630,49 @@ footer {
     </div>
 </section>
 
+
+<section class="specialties-section">
+    <div class="specialties-container">
+        <div class="section-header">
+            <h4>OUR SPECIALTIES</h4>
+            <h2>Signature <span>Dishes</span></h2>
+        </div>
+        
+        <div class="menu-grid">
+            
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" alt="Classic Burger">
+                <div class="card-content">
+                    <h3>Aroma Classic Burger</h3>
+                    <p>Juicy organic beef patty with fresh lettuce, tomatoes, melted cheese, and our secret house sauce.</p>
+                    <span class="price">₹450</span>
+                </div>
+            </div>
+            
+            
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80" alt="Margherita Pizza">
+                <div class="card-content">
+                    <h3>Wood-Fired Pizza</h3>
+                    <p>Authentic Italian pizza baked to perfection with fresh mozzarella, basil, and a tangy tomato base.</p>
+                    <span class="price">₹650</span>
+                </div>
+            </div>
+            
+            
+            <div class="menu-card">
+                <img src="https://images.unsplash.com/photo-1555949258-eb67b1ef0ceb?auto=format&fit=crop&w=800&q=80" alt="Creamy Alfredo Pasta">
+                <div class="card-content">
+                    <h3>Creamy Alfredo Pasta</h3>
+                    <p>Penne pasta tossed in a rich, creamy parmesan sauce with grilled chicken and fresh parsley.</p>
+                    <span class="price">₹550</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
 <footer>
     <div class="footer-container">
         <div class="footer-about">
@@ -543,10 +680,10 @@ footer {
             <p>Welcome to Café Aroma, where passion meets flavor. We brew the finest coffee and serve delicious, heart-warming meals in a cozy environment. Join us for an unforgettable culinary experience.</p>
             
             <div class="social-links">
-                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-                <a href="#" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="https://www.facebook.com/cafearoma" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/cafearoma" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/919876543210" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://twitter.com/cafearoma" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
             </div>
             
         </div>
