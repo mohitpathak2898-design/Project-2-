@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Aroma - Our Menu</title>
+  
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-main: #ffffff;
+      --bg-header: #f9f6f0;
+      --bg-card: #ffffff;
+      --bg-card-hover: #fafafa;
+      --accent-gold: #f28c28; 
+      --accent-gold-light: #f5a623;
+      --text-primary: #222222;
+      --text-secondary: #555555;
+      --border-color: #eaeaea;
+      --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 14px 30px rgba(0, 0, 0, 0.12);
+      --radius-lg: 16px;
+      --radius-sm: 8px;
+      --font-heading: 'Cormorant Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    
+    .menu-header {
+      text-align: center;
+      padding: 80px 0 60px;
+      background-color: var(--bg-header);
+      border-bottom: 1px solid #e8e2d5;
+      position: relative;
+    }
+
+    .menu-header .subtitle {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 12px;
+    }
+
+    .menu-header h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .menu-header .desc {
+      max-width: 620px;
+      margin: 0 auto;
+      color: var(--text-secondary);
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      font-weight: 400;
+    }
+
+   
+    .menu-section {
+      padding: 60px 0 90px;
+    }
+
+    .category-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      color: var(--accent-gold);
+      margin: 50px 0 28px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .category-title::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 28px;
+      background-color: var(--accent-gold);
+      border-radius: 4px;
+    }
+
+    
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    
+    .menu-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.5s ease-out, transform 0.5s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .menu-card.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .menu-card:hover {
+      box-shadow: var(--shadow-lg);
+      border-color: rgba(242, 140, 40, 0.45);
+      transform: translateY(-8px) !important; 
+    }
+
+    .card-img-wrap {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+      background-color: #f4f4f4;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .menu-card:hover .card-img-wrap img {
+      transform: scale(1.1);
+    }
+
+    .card-content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .title-price {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .title-price h3 {
+      font-family: var(--font-heading);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .title-price .price {
+      font-family: var(--font-body);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
+      padding: 4px 14px;
+      border-radius: 30px;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(242, 140, 40, 0.3);
+    }
+
+    .dish-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-top: auto;
+    }
+
+    footer {
+    background: #111111; 
+    color: #ffffff; 
+    padding: 60px 0 20px;
+}
+
+.footer-container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-about h3, .footer-links h3, .footer-contact h3 {
+    color: #ffffff; 
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.footer-about span, .footer-contact span {
+    color: #e67e22; 
+}
+
+.footer-about p {
+    line-height: 28px;
+    max-width: 500px;
+    color: #dddddd; 
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+.social-links {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background-color: #333333;
+    color: #ffffff;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 18px;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background-color: #e67e22;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4);
+}
+
+.footer-links ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links ul li a {
+    color: #dddddd; 
+    text-decoration: none;
+    transition: 0.3s;
+    font-weight: 400;
+}
+
+.footer-links ul li a:hover {
+    color: #e67e22;
+    padding-left: 5px;
+}
+
+.footer-contact p {
+    color: #dddddd;
+    font-weight: 400;
+    margin-bottom: 15px;
+    line-height: 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #333333; 
+    color: #aaaaaa; 
+    font-size: 14px;
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    font-weight: 400;
+}
+
+.footer-bottom p {
+    margin: 5px 0;
+}
+
+.footer-bottom b {
+    color: #ffffff; 
+}
+
+   
+    @media screen and (max-width: 992px) {
+      .menu-header { padding: 60px 0 40px; }
+      .menu-section { padding: 40px 0 60px; }
+      .category-title { margin: 36px 0 20px; }
+      .footer-container { gap: 30px; }
+    }
+
+    @media screen and (max-width: 768px) {
+      .container { padding: 0 16px; }
+      .menu-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+      .card-img-wrap { height: 200px; }
+      .card-content { padding: 18px; }
+      .title-price h3 { font-size: 1.3rem; }
+      .title-price .price { font-size: 1.05rem; padding: 4px 12px; }
+      footer { padding: 50px 0 20px; }
+    }
+
+    @media screen and (max-width: 480px) {
+      .menu-header { padding: 45px 0 30px; }
+      .menu-header .subtitle { font-size: 0.75rem; letter-spacing: 2px; }
+      .category-title { font-size: 1.5rem; margin: 28px 0 16px; }
+      .category-title::before { height: 22px; width: 6px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .card-img-wrap { height: 210px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="menu-header">
+    <div class="container">
+      <p class="subtitle">TASTE THE BEST FOOD</p>
+      <h1>Our Professional Menu</h1>
+      <p class="desc">Explore our signature thalis, authentic cuisines, crispy snacks, and refreshing beverages prepared with premium ingredients.</p>
+    </div>
+  </header>
+
+  <section class="menu-section">
+    <div class="container">
+
+    
+      <h2 class="category-title">Indian Thali & Special Combos</h2>
+      <div class="menu-grid">
+        
+        <div class="menu-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=500&auto=format&fit=crop&q=80" alt="Royal North Indian Thali" loading="lazy" width="400" height="260">
+          </div>
+          <div class="card-content">
+            <div class="title-price">
+              <h3>Royal North Indian Thali</h3>
+              <span class="price">₹280</span>
+            </div>
+            <p class="dish-desc">A wholesome traditional platter featuring creamy Shahi Paneer, Dal Makhani, seasonal vegetable curry, butter naan, jeera rice, salad, and sweet Gulab Jamun.</p>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=500&auto=format&fit=crop&q=80" alt="Deluxe Punjabi Thali" loading="lazy" width="400" height="260">
+          </div>
+          <div class="card-content">
+            <div class="title-price">
+              <h3>Deluxe Punjabi Thali</h3>
+              <span class="price">₹320</span>
+            </div>
+            <p class="dish-desc">Authentic Punjabi flavors served with Paneer Butter Masala, Chana Masala, mixed raita, garlic tandoori roti, aromatic basmati pulao, and crispy papad.</p>
+          </div>
+        </div>
+
+      </div>
+
+      
+      <h2 class="category-title">Popular Cuisines (Indo-Chinese & Italian)</h2>
+      <div class="menu-grid">
+        
+        <div class="menu-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=500&auto=format&fit=crop&q=80" alt="Veg Hakka Chowmein" loading="lazy" width="400" height="260">
+          </div>
+          <div class="card-content">
+            <div class="title-price">
+              <h3>Veg Hakka Chowmein</h3>
+              <span class="price">₹160</span>
+            </div>
+            <p class="dish-desc">Wok-tossed noodles cooked on high flame with crunchy bell peppers, carrots, cabbage, and signature oriental soy-garlic sauce.</p>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?w=500&auto=format&fit=crop&q=80" alt="Wood-Fired Pizza" loading="lazy" width="400" height="260">
+          </div>
+          <div class="card-content">
+            <div class="title-price">
+              <h3>Wood-Fired Pizza</h3>
+              <span class="price">₹350</span>
+            </div>
+            <p class="dish-desc">Authentic Italian artisanal crust topped with fresh mozzarella cheese, tangy plum tomato sauce, and fragrant basil leaves.</p>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1645112411341-6c4fd023714a?w=500&auto=format&fit=crop&q=80" alt="Creamy Alfredo Pasta" loading="lazy" width="400" height="260">
+          </div>
+          <div class="card-content">
+            <div class="title-price">
+              <h3>Creamy Alfredo Pasta</h3>
+              <span class="price">₹220</span>
+            </div>
+            <p class="dish-desc">Penne pasta tossed in a luxurious white parmesan cream sauce with sautéed mushrooms, herbs, and toasted garlic bread.</p>
+          </div>
+        </div>
+
+      </div>
+
+      
+      <h2 class="category-title">Street Food & Crispy Snacks</h2>
+      <div class="menu-grid">
+        
+        <div class="menu-card">
+          <div class="card-img-wrap">
+            
+            <img src="Images/p1.jpg" alt="Mumbai Special Vada Pav" loading="lazy" width="400" height="260">
+          </div>
+          <div class="card-content">
+            <div class="title-price">
+              <h3>Mumbai Special Vada Pav</h3>
+              <span class="price">₹80</span>
+            </div>
+            <p class="dish-desc">Spiced potato fritter encased in a soft toasted pav bun, layered with fiery garlic chutney, fried green chili, and mint dip.</p>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="card-img-wrap">
+            
+            <img src="Images/p2.jpg" alt="Paneer Kurkure Momos" loading="lazy" width="400" height="260">
+          </div>
+          <div class="card-content">
+            <div class="title-price">
+              <h3>Paneer Kurkure Momos</h3>
+              <span class="price">₹150</span>
+            </div>
+            <p class="dish-desc">Crunchy, golden-fried dumplings stuffed with seasoned paneer and herbs, served with authentic spicy red chili chutney and mayonnaise.</p>
+          </div>
+        </div>
+
+      </div>
+
+      
+      <h2 class="category-title">Refreshing Beverages & Soft Drinks</h2>
+      <div class="menu-grid">
+        
+        <div class="menu-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=500&auto=format&fit=crop&q=80" alt="Classic Virgin Mojito" loading="lazy" width="400" height="260">
+          </div>
+          <div class="card-content">
+            <div class="title-price">
+              <h3>Classic Virgin Mojito</h3>
+              <span class="price">₹120</span>
+            </div>
+            <p class="dish-desc">A refreshing blend of muddled fresh lime wedges, crisp mint leaves, cane sugar, and chilled sparkling soda.</p>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=500&auto=format&fit=crop&q=80" alt="Masala Lemonade" loading="lazy" width="400" height="260">
+          </div>
+          <div class="card-content">
+            <div class="title-price">
+              <h3>Spiced Masala Lemonade</h3>
+              <span class="price">₹90</span>
+            </div>
+            <p class="dish-desc">Traditional Indian-style refreshing lemonade infused with roasted cumin, chaat masala, black salt, and chilled soda water.</p>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="card-img-wrap">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&auto=format&fit=crop&q=80" alt="Cold Brew Iced Coffee" loading="lazy" width="400" height="260">
+          </div>
+          <div class="card-content">
+            <div class="title-price">
+              <h3>Cold Brew Iced Coffee</h3>
+              <span class="price">₹140</span>
+            </div>
+            <p class="dish-desc">12-hour steeped slow cold brew organic coffee served over crystal ice cubes with an optional splash of sweet cream.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-container">
+        <div class="footer-about">
+            <h3>Café <span>Aroma</span></h3>
+            <p>Welcome to Café Aroma, where passion meets flavor. We brew the finest coffee and serve delicious, heart-warming meals in a cozy environment. Join us for an unforgettable culinary experience.</p>
+            
+            <div class="social-links">
+                <a href="https://www.facebook.com/cafearoma" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/cafearoma" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/919876543210" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://twitter.com/cafearoma" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+            </div>
+            
+        </div>
+        
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Our Menu</a></li>
+                <li><a href="#">Gallery</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-links">
+            <h3>Customer <span>Service</span></h3>
+            <ul>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Table Reservations</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Terms & Conditions</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-contact">
+            <h3>Contact <span>Info</span></h3>
+            <p>📍 123 Food Street, Connaught Place, New Delhi</p>
+            <p>📞 +91 98765 43210</p>
+            <p>✉️ hello@cafearoma.com</p>
+            <p>🕒 Mon - Sun: 8:00 AM - 11:00 PM</p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>Copyright © 2026 Café Aroma. All rights reserved.</p>
+        <p><b>Designed by Mohit Pathak</b></p>
+    </div>
+</footer>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const menuCards = document.querySelectorAll('.menu-card');
+      
+      menuCards.forEach((card, index) => {
+        setTimeout(() => {
+          card.classList.add('show');
+        }, index * 100); 
+      });
+    });
+  </script>
+
+</body>
+</html>
